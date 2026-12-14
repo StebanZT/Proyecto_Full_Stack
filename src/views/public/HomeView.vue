@@ -83,13 +83,32 @@ onMounted(async () => {
 </script>
 
 <template>
-  <section class="bg-gradient-to-br from-sky-50 via-slate-50 to-indigo-50 pb-16 pt-10">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <section class="bg-gradient-to-br from-sky-50 via-slate-50 to-indigo-50 pb-16">
+    <div class="relative min-h-[520px] overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=90"
+        alt="Hotel y zona de descanso"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/55 to-slate-900/10"></div>
+      <div class="relative mx-auto flex min-h-[520px] max-w-7xl items-center px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl py-16 text-white">
+          <p class="mb-4 flex items-center gap-3 text-sm font-bold uppercase tracking-[0.22em] text-sky-300">
+            <span class="h-px w-10 bg-sky-300"></span>
+            Tu mejor descanso
+          </p>
+          <h1 class="text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+            Vive una experiencia inolvidable
+          </h1>
+          <p class="mt-5 max-w-xl text-base leading-7 text-slate-100 sm:text-lg">
+            Descubre habitaciones confortables, atención cálida y espacios pensados para cada momento de tu estadía.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
       <div class="mb-8">
-        <p class="mb-2 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-sky-700">
-          <i class="fa-solid fa-crown"></i>
-          Zona VIP
-        </p>
         <h1 class="text-3xl font-extrabold text-slate-900 sm:text-4xl">
           Habitaciones en descuento
         </h1>
@@ -163,6 +182,16 @@ onMounted(async () => {
             </div>
           </div>
         </article>
+      </div>
+
+      <div v-if="!isLoading" class="mt-8 flex justify-start">
+        <router-link
+          to="/rooms"
+          class="inline-flex items-center gap-3 rounded-lg bg-sky-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-sky-600/20 transition hover:bg-sky-700"
+        >
+          Ver mas habitaciones
+          <i class="fa-solid fa-arrow-right"></i>
+        </router-link>
       </div>
     </div>
   </section>
